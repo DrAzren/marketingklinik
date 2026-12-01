@@ -8,7 +8,11 @@
     "snapshot": "hyperframes snapshot --at 1.6,4.8,9.5,14.5,19.9 --describe false",
     "render": "hyperframes render --resolution portrait-4k -f 60 -q high --video-bitrate 24M -o renders/klinik-nissa-ig-story-20s-4k60.mp4",
     "render:preview": "hyperframes render -f 30 -q draft -o renders/preview-1080p.mp4",
-    "whatsapp": "ffmpeg -y -i renders/klinik-nissa-ig-story-20s-4k60.mp4 -vf scale=1080:1920:flags=lanczos,fps=30,format=yuv420p -c:v libx264 -preset slow -profile:v high -level 4.1 -b:v 5600k -maxrate 8000k -bufsize 11200k -pass 1 -an -f null /dev/null && ffmpeg -y -i renders/klinik-nissa-ig-story-20s-4k60.mp4 -vf scale=1080:1920:flags=lanczos,fps=30,format=yuv420p -c:v libx264 -preset slow -profile:v high -level 4.1 -b:v 5600k -maxrate 8000k -bufsize 11200k -pass 2 -c:a aac -b:a 128k -ar 44100 -movflags +faststart renders/klinik-nissa-whatsapp-status-20s.mp4 && rm -f ffmpeg2pass-0.log*"
+    "whatsapp": "ffmpeg -y -i renders/klinik-nissa-ig-story-20s-4k60.mp4 -vf scale=1080:1920:flags=lanczos,fps=30,format=yuv420p -c:v libx264 -preset slow -profile:v high -level 4.1 -b:v 5600k -maxrate 8000k -bufsize 11200k -pass 1 -an -f null /dev/null && ffmpeg -y -i renders/klinik-nissa-ig-story-20s-4k60.mp4 -vf scale=1080:1920:flags=lanczos,fps=30,format=yuv420p -c:v libx264 -preset slow -profile:v high -level 4.1 -b:v 5600k -maxrate 8000k -bufsize 11200k -pass 2 -c:a aac -b:a 128k -ar 44100 -movflags +faststart renders/klinik-nissa-whatsapp-status-20s.mp4 && rm -f ffmpeg2pass-0.log*",
+    "flu:vendor": "esbuild influenza-promo/tools/three-entry.js --bundle --format=iife --global-name=THREEX --minify --loader:.json=json --outfile=influenza-promo/assets/vendor/three-bundle.js",
+    "flu:audio": "cd influenza-promo && python3 tools/make_audio.py",
+    "flu:lint": "hyperframes lint influenza-promo",
+    "flu:render": "hyperframes render influenza-promo -f 30 -q high -o influenza-promo/renders/klinik-nissa-vaksin-influenza-30s.mp4"
   },
   "repository": {
     "type": "git",
@@ -21,8 +25,10 @@
   "homepage": "https://github.com/DrAzren/marketingklinik#readme",
   "devDependencies": {
     "@fontsource/poppins": "5.1.0",
+    "esbuild": "0.24.0",
     "gsap": "3.13.0",
-    "hyperframes": "0.8.134"
+    "hyperframes": "0.8.134",
+    "three": "0.170.0"
   },
   "private": true
 }
